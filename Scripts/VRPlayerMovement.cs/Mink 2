@@ -1,0 +1,53 @@
+
+using UnityEngine;
+using UnityEngine.XR;
+using System.Collections.Generic;
+
+[RequireComponent(typeof(CharacterController))]
+public class VRPlayerMovement : MonoBehaviour
+{
+    public Transform headset;
+    public float speed = 2.5f;
+    public float gravity = -9.81f;
+
+    private CharacterController controller;
+    private float verticalVelocity;
+
+    void Start()
+    {
+        controller = GetComponent<CharacterController>();
+    }
+
+    void Update()
+    {
+        List<InputDevice> devices = new List<InputDevice>();
+        InputDevices.GetDevicesAtXRNode(
+            XRNode.LeftHand, devices
+        );
+
+        Vector2 stick = Vector2.zero;
+
+        if (devices.Count > 0)
+            devices[0].TryGetFeatureValue(
+                CommonUsages.primary2DAxis, out stick
+            );
+
+        Vector3 forward = headset.forward;
+        Vector3 right = headset.right;
+
+        forward.y = 0;
+        right.y = 0;
+
+        Vector3 move = (forward.normalized * stick.y +
+                        right.normalized * stick.x) * speed;
+
+        if (controller.isGrounded)
+            verticalVelocity = -1f;
+        else
+            verticalVelocity += gravity * Time.deltaTime;
+
+        move.y = verticalVelocity;
+
+        controller.Move(move * Time.deltaTime);
+    }
+}
