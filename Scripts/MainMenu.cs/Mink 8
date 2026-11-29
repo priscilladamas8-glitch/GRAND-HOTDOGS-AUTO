@@ -1,0 +1,42 @@
+
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class MainMenu : MonoBehaviour
+{
+    public string freeplayScene = "Freeplay";
+    public string storyScene = "StoryMode";
+
+    void OnGUI()
+    {
+        GUIStyle title = new GUIStyle(GUI.skin.label);
+        title.fontSize = 40;
+        title.alignment = TextAnchor.MiddleCenter;
+
+        GUIStyle button = new GUIStyle(GUI.skin.button);
+        button.fontSize = 25;
+
+        GUI.Label(
+            new Rect(0, 50, Screen.width, 80),
+            "GRAND HOTDOG AUTO VR", title
+        );
+
+        float width = 300;
+        float height = 70;
+        float x = (Screen.width - width) / 2;
+
+        if (GUI.Button(
+            new Rect(x, 220, width, height),
+            "FREEPLAY", button))
+        {
+            SceneManager.LoadScene(freeplayScene);
+        }
+
+        if (GUI.Button(
+            new Rect(x, 320, width, height),
+            "STORY MODE", button))
+        {
+            SceneManager.LoadScene(storyScene);
+        }
+    }
+}
