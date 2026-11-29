@@ -1,0 +1,20 @@
+
+using UnityEngine;
+using UnityEngine.Playables;
+
+public class CutsceneManager : MonoBehaviour
+{
+    public PlayableDirector cutscene;
+
+    public void PlayCutscene()
+    {
+        if (cutscene != null)
+            cutscene.Play();
+    }
+
+    public void StopCutscene()
+    {
+        if (cutscene != null)
+            cutscene.Stop();
+    }
+}
