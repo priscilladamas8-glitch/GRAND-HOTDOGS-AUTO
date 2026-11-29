@@ -1,0 +1,47 @@
+
+using UnityEngine;
+using UnityEngine.AI;
+
+[RequireComponent(typeof(NavMeshAgent))]
+public class WanderNPC : MonoBehaviour
+{
+    public float wanderRadius = 12f;
+    public float waitTime = 3f;
+
+    private NavMeshAgent agent;
+    private float timer;
+
+    void Start()
+    {
+        agent = GetComponent<NavMeshAgent>();
+        timer = waitTime;
+        PickDestination();
+    }
+
+    void Update()
+    {
+        timer -= Time.deltaTime;
+
+        if (!agent.pathPending &&
+            agent.remainingDistance < 0.5f &&
+            timer <= 0)
+        {
+            PickDestination();
+            timer = waitTime;
+        }
+    }
+
+    void PickDestination()
+    {
+        Vector3 randomPoint = transform.position +
+            Random.insideUnitSphere * wanderRadius;
+
+        NavMeshHit hit;
+
+        if (NavMesh.SamplePosition(randomPoint, out hit,
+            wanderRadius, NavMesh.AllAreas))
+        {
+            agent.SetDestination(hit.position);
+        }
+    }
+}
