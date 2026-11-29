@@ -1,0 +1,30 @@
+
+using UnityEngine;
+
+public class StoryManager : MonoBehaviour
+{
+    public string[] missions =
+    {
+        "Welcome to the City",
+        "Meet Your Contact",
+        "Explore Downtown",
+        "Complete Your First Job"
+    };
+
+    public int currentMission = 0;
+
+    public string GetCurrentMission()
+    {
+        if (currentMission >= missions.Length)
+            return "STORY COMPLETE!";
+
+        return missions[currentMission];
+    }
+
+    public void CompleteMission()
+    {
+        currentMission++;
+
+        Debug.Log(GetCurrentMission());
+    }
+}
