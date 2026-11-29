@@ -1,0 +1,19 @@
+
+using UnityEngine;
+
+public class MissionZone : MonoBehaviour
+{
+    public string missionName = "First Adventure";
+    public string objective = "Reach the destination";
+
+    private bool completed;
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (completed || !other.CompareTag("Player"))
+            return;
+
+        completed = true;
+        Debug.Log("MISSION COMPLETE: " + missionName);
+    }
+}
