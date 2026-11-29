@@ -1,0 +1,39 @@
+
+using UnityEngine;
+using UnityEngine.XR;
+using System.Collections.Generic;
+
+[RequireComponent(typeof(Rigidbody))]
+public class VehicleDrive : MonoBehaviour
+{
+    public float acceleration = 12f;
+    public float steering = 5f;
+    public float maxSpeed = 20f;
+
+    private Rigidbody rb;
+
+    void Start()
+    {
+        rb = GetComponent<Rigidbody>();
+    }
+
+    void FixedUpdate()
+    {
+        List<InputDevice> devices = new List<InputDevice>();
+        InputDevices.GetDevicesAtXRNode(XRNode.LeftHand, devices);
+
+        Vector2 stick = Vector2.zero;
+
+        if (devices.Count > 0)
+            devices[0].TryGetFeatureValue(
+                CommonUsages.primary2DAxis, out stick
+            );
+
+        if (rb.linearVelocity.magnitude < maxSpeed)
+            rb.AddForce(transform.forward * stick.y * acceleration,
+                ForceMode.Acceleration);
+
+        rb.AddTorque(Vector3.up * stick.x * steering,
+            ForceMode.Acceleration);
+    }
+}
