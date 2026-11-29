@@ -1,0 +1,42 @@
+
+using UnityEngine;
+
+public class CityGenerator : MonoBehaviour
+{
+    public int citySize = 10;
+    public float buildingSpacing = 25f;
+    public GameObject[] buildings;
+
+    void Start()
+    {
+        GenerateCity();
+    }
+
+    void GenerateCity()
+    {
+        if (buildings == null || buildings.Length == 0)
+            return;
+
+        for (int x = 0; x < citySize; x++)
+        {
+            for (int z = 0; z < citySize; z++)
+            {
+                if (Random.value < 0.25f)
+                    continue;
+
+                GameObject building = buildings[
+                    Random.Range(0, buildings.Length)
+                ];
+
+                Vector3 position = new Vector3(
+                    x * buildingSpacing,
+                    0,
+                    z * buildingSpacing
+                );
+
+                Instantiate(building, position,
+                    Quaternion.identity);
+            }
+        }
+    }
+}
